@@ -1,0 +1,36 @@
+<div class="bg-primary-subtle vh-100">
+    <div class="text-center " style="padding: 100px;">
+        <h1 class="mb-5">Find Random User</h1>
+        <button class="btn btn-primary" (click)="getUser()">Find User</button>
+    </div>
+
+    @if (showCard){
+    <div class=""> 
+        @for (item of user; track $index) {
+            <div class="card mx-auto" style="max-width: 600px;">
+                <div class="row g-0 align-items-center">
+
+                    <div class="col-md-4" style="padding-left: 30px;">
+                        <img [src]="item.picture.large" class="img-fluid rounded"  alt="user" />
+                    </div>
+
+                    <div class="col-md-8">
+                        <div class="card-body">
+                            <h4 class="card-title text-center"> {{ item.name.title }}. {{ item.name.first }} {{ item.name.last }} </h4>
+                            <h6>Gender: {{item.gender}}</h6>
+                            <h6 class="card-text">Email: {{ item.email }}</h6>
+                            <h6>Phone: {{item.phone}}</h6>
+                            <h6>Location: {{item.location.city}},{{item.location.state}},{{item.location.country}}</h6>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            
+        }
+    </div>
+    }
+    
+    
+   
+</div>
